@@ -1,0 +1,6 @@
+{
+  "name": "A Brief History of Everything",
+  "description": "A 3D cinematic cosmic journey from the Big Bang through stellar formation, Earth's origins, life, dinosaurs, human civilization, and the cosmos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

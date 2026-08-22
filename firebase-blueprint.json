@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public user profile and exploration stats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Unique Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User avatar URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile creation timestamp" },
+        "lastActiveAt": { "type": "string", "format": "date-time", "description": "Last active timestamp" },
+        "visitedStationIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of station IDs the user has explored"
+        },
+        "favoriteStationId": { "type": "string", "description": "User's favorite cosmic station" }
+      },
+      "required": ["userId", "displayName", "createdAt"]
+    },
+    "CosmicLog": {
+      "title": "CosmicLog",
+      "description": "User notes and personal discoveries for cosmic epochs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique log document ID" },
+        "userId": { "type": "string", "description": "Author UID" },
+        "authorName": { "type": "string", "description": "Author display name" },
+        "stationId": { "type": "string", "description": "Associated station ID" },
+        "stationTitle": { "type": "string", "description": "Station title" },
+        "content": { "type": "string", "description": "User note or thought" },
+        "isPublic": { "type": "boolean", "description": "Whether log is visible to community" },
+        "likesCount": { "type": "number", "description": "Number of stars/likes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Log creation timestamp" }
+      },
+      "required": ["id", "userId", "stationId", "content", "createdAt"]
+    },
+    "StationReaction": {
+      "title": "StationReaction",
+      "description": "Community resonance or star reactions on stations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Reaction ID" },
+        "stationId": { "type": "string", "description": "Target station ID" },
+        "userId": { "type": "string", "description": "User UID who reacted" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Reaction timestamp" }
+      },
+      "required": ["id", "stationId", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document keyed by auth UID"
+    },
+    "/cosmicLogs/{logId}": {
+      "schema": "CosmicLog",
+      "description": "Personal and community cosmic logs"
+    },
+    "/stationReactions/{reactionId}": {
+      "schema": "StationReaction",
+      "description": "Station starlight and resonance reactions"
+    }
+  }
+}
